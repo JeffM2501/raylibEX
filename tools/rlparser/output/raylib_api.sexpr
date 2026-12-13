@@ -67,26 +67,6 @@
     (type "GUARD")
     (value "")
     (description ""))
-   ((name "RL_VECTOR2_TYPE")
-    (type "GUARD")
-    (value "")
-    (description ""))
-   ((name "RL_VECTOR3_TYPE")
-    (type "GUARD")
-    (value "")
-    (description ""))
-   ((name "RL_VECTOR4_TYPE")
-    (type "GUARD")
-    (value "")
-    (description ""))
-   ((name "RL_QUATERNION_TYPE")
-    (type "GUARD")
-    (value "")
-    (description ""))
-   ((name "RL_MATRIX_TYPE")
-    (type "GUARD")
-    (value "")
-    (description ""))
    ((name "LIGHTGRAY")
     (type "COLOR")
     (value "CLITERAL(Color){ 200, 200, 200, 255 }")
@@ -195,6 +175,26 @@
     (type "GUARD")
     (value "")
     (description ""))
+   ((name "RL_VECTOR2_TYPE")
+    (type "GUARD")
+    (value "")
+    (description ""))
+   ((name "RL_VECTOR3_TYPE")
+    (type "GUARD")
+    (value "")
+    (description ""))
+   ((name "RL_VECTOR4_TYPE")
+    (type "GUARD")
+    (value "")
+    (description ""))
+   ((name "RL_QUATERNION_TYPE")
+    (type "GUARD")
+    (value "")
+    (description ""))
+   ((name "RL_MATRIX_TYPE")
+    (type "GUARD")
+    (value "")
+    (description ""))
    ((name "MOUSE_LEFT_BUTTON")
     (type "UNKNOWN")
     (value "MOUSE_BUTTON_LEFT")
@@ -222,50 +222,58 @@
    ((name "SHADER_LOC_MAP_SPECULAR")
     (type "UNKNOWN")
     (value "SHADER_LOC_MAP_METALNESS")
-    (description "")))
+    (description ""))
+   ((name "BeginDrawing")
+    (type "UNKNOWN")
+    (value "BeginFrame")
+    (description "Begin canvas (framebuffer) drawing (legacy keyword)"))
+   ((name "EndDrawing")
+    (type "UNKNOWN")
+    (value "EndFrame")
+    (description "End canvas (framebuffer) drawing and swap buffers (double buffering) (legacy keyword)")))
 
  (structs
    ((name "Vector2")
-    (description "Vector2, 2 components")
+    (description "Vector2 type")
     (fields 
       ((type "float")
        (name "x")
-       (description "Vector x component"))
+       (description ""))
       ((type "float")
        (name "y")
-       (description "Vector y component"))))
+       (description ""))))
 
    ((name "Vector3")
-    (description "Vector3, 3 components")
+    (description "Vector3 type")
     (fields 
       ((type "float")
        (name "x")
-       (description "Vector x component"))
+       (description ""))
       ((type "float")
        (name "y")
-       (description "Vector y component"))
+       (description ""))
       ((type "float")
        (name "z")
-       (description "Vector z component"))))
+       (description ""))))
 
    ((name "Vector4")
-    (description "Vector4, 4 components")
+    (description "Vector4 type")
     (fields 
       ((type "float")
        (name "x")
-       (description "Vector x component"))
+       (description ""))
       ((type "float")
        (name "y")
-       (description "Vector y component"))
+       (description ""))
       ((type "float")
        (name "z")
-       (description "Vector z component"))
+       (description ""))
       ((type "float")
        (name "w")
-       (description "Vector w component"))))
+       (description ""))))
 
    ((name "Matrix")
-    (description "Matrix, 4x4 components, column major, OpenGL style, right-handed")
+    (description "Matrix type (OpenGL style 4x4 - right handed, column major)")
     (fields 
       ((type "float")
        (name "m0")
@@ -869,7 +877,7 @@
   (aliases
     ((type "Vector4")
      (name "Quaternion")
-     (description "Quaternion, 4 components (Vector4 alias)"))
+     (description "Quaternion type"))
 
     ((type "Texture")
      (name "Texture2D")
@@ -1785,7 +1793,23 @@
 
        ((name "SHADER_LOC_VERTEX_INSTANCETRANSFORM")
         (value 29)
-        (description "Shader location: vertex attribute: instance transforms"))))
+        (description "Shader location: vertex attribute: instance transforms"))
+
+       ((name "SHADER_LOC_PARAM_0")
+        (value 30)
+        (description "Shader location: custom material parameter 0"))
+
+       ((name "SHADER_LOC_PARAM_1")
+        (value 31)
+        (description "Shader location: custom material parameter 1"))
+
+       ((name "SHADER_LOC_PARAM_2")
+        (value 32)
+        (description "Shader location: custom material parameter 2"))
+
+       ((name "SHADER_LOC_PARAM_3")
+        (value 33)
+        (description "Shader location: custom material parameter 3"))))
 
     ((name "ShaderUniformDataType")
      (description "Shader uniform data type")
@@ -1896,68 +1920,72 @@
         (value 8)
         (description "32 bpp (1 channel - float)"))
 
-       ((name "PIXELFORMAT_UNCOMPRESSED_R32G32B32")
+       ((name "PIXELFORMAT_UNCOMPRESSED_R32I")
         (value 9)
+        (description "32 bpp (1 channel - int)"))
+
+       ((name "PIXELFORMAT_UNCOMPRESSED_R32G32B32")
+        (value 10)
         (description "32*3 bpp (3 channels - float)"))
 
        ((name "PIXELFORMAT_UNCOMPRESSED_R32G32B32A32")
-        (value 10)
+        (value 11)
         (description "32*4 bpp (4 channels - float)"))
 
        ((name "PIXELFORMAT_UNCOMPRESSED_R16")
-        (value 11)
+        (value 12)
         (description "16 bpp (1 channel - half float)"))
 
        ((name "PIXELFORMAT_UNCOMPRESSED_R16G16B16")
-        (value 12)
+        (value 13)
         (description "16*3 bpp (3 channels - half float)"))
 
        ((name "PIXELFORMAT_UNCOMPRESSED_R16G16B16A16")
-        (value 13)
+        (value 14)
         (description "16*4 bpp (4 channels - half float)"))
 
        ((name "PIXELFORMAT_COMPRESSED_DXT1_RGB")
-        (value 14)
+        (value 15)
         (description "4 bpp (no alpha)"))
 
        ((name "PIXELFORMAT_COMPRESSED_DXT1_RGBA")
-        (value 15)
+        (value 16)
         (description "4 bpp (1 bit alpha)"))
 
        ((name "PIXELFORMAT_COMPRESSED_DXT3_RGBA")
-        (value 16)
-        (description "8 bpp"))
-
-       ((name "PIXELFORMAT_COMPRESSED_DXT5_RGBA")
         (value 17)
         (description "8 bpp"))
 
-       ((name "PIXELFORMAT_COMPRESSED_ETC1_RGB")
+       ((name "PIXELFORMAT_COMPRESSED_DXT5_RGBA")
         (value 18)
-        (description "4 bpp"))
+        (description "8 bpp"))
 
-       ((name "PIXELFORMAT_COMPRESSED_ETC2_RGB")
+       ((name "PIXELFORMAT_COMPRESSED_ETC1_RGB")
         (value 19)
         (description "4 bpp"))
 
-       ((name "PIXELFORMAT_COMPRESSED_ETC2_EAC_RGBA")
+       ((name "PIXELFORMAT_COMPRESSED_ETC2_RGB")
         (value 20)
+        (description "4 bpp"))
+
+       ((name "PIXELFORMAT_COMPRESSED_ETC2_EAC_RGBA")
+        (value 21)
         (description "8 bpp"))
 
        ((name "PIXELFORMAT_COMPRESSED_PVRT_RGB")
-        (value 21)
-        (description "4 bpp"))
-
-       ((name "PIXELFORMAT_COMPRESSED_PVRT_RGBA")
         (value 22)
         (description "4 bpp"))
 
-       ((name "PIXELFORMAT_COMPRESSED_ASTC_4x4_RGBA")
+       ((name "PIXELFORMAT_COMPRESSED_PVRT_RGBA")
         (value 23)
+        (description "4 bpp"))
+
+       ((name "PIXELFORMAT_COMPRESSED_ASTC_4x4_RGBA")
+        (value 24)
         (description "8 bpp"))
 
        ((name "PIXELFORMAT_COMPRESSED_ASTC_8x8_RGBA")
-        (value 24)
+        (value 25)
         (description "2 bpp"))))
 
     ((name "TextureFilter")
@@ -2027,7 +2055,11 @@
 
        ((name "CUBEMAP_LAYOUT_CROSS_FOUR_BY_THREE")
         (value 4)
-        (description "Layout is defined by a 4x3 cross with cubemap faces"))))
+        (description "Layout is defined by a 4x3 cross with cubemap faces"))
+
+       ((name "CUBEMAP_LAYOUT_PANORAMA")
+        (value 5)
+        (description "Layout is defined by a 2:1 equirectangular panorama image"))))
 
     ((name "FontType")
      (description "Font type, defines generation method")
@@ -2232,6 +2264,12 @@
     ((name "CloseWindow")
      (description "Close window and unload OpenGL context")
      (return-type "void"))
+
+    ((name "RunGameLoop")
+     (description "(Optional), Run an automatic game loop using the defined callback, calls Begin/EndDrawing for you.")
+     (return-type "void")
+     (params
+       ((type "bool(*") (name "processFrame"))))
 
     ((name "WindowShouldClose")
      (description "Check if application should close (KEY_ESCAPE pressed or windows close icon clicked)")
@@ -2454,6 +2492,12 @@
      (description "Get clipboard text content")
      (return-type "const char *"))
 
+    ((name "SetClipboardImage")
+     (description "Set clipboard image content")
+     (return-type "bool")
+     (params
+       ((type "Image") (name "image"))))
+
     ((name "GetClipboardImage")
      (description "Get clipboard image content")
      (return-type "Image"))
@@ -2490,19 +2534,19 @@
      (description "Check if cursor is on the screen")
      (return-type "bool"))
 
+    ((name "BeginFrame")
+     (description "Begin a frame, sets default render mode (2d) and set frame time")
+     (return-type "void"))
+
+    ((name "EndFrame")
+     (description "End frame, swap buffers (double buffering), and poll for input events.")
+     (return-type "void"))
+
     ((name "ClearBackground")
      (description "Clear background (framebuffer) to color")
      (return-type "void")
      (params
        ((type "Color") (name "color"))))
-
-    ((name "BeginDrawing")
-     (description "Begin canvas (framebuffer) drawing")
-     (return-type "void"))
-
-    ((name "EndDrawing")
-     (description "End canvas (framebuffer) drawing and swap buffers (double buffering)")
-     (return-type "void"))
 
     ((name "BeginMode2D")
      (description "Begin 2D mode with custom camera (2D)")
@@ -3261,6 +3305,12 @@
 
     ((name "SetExitKey")
      (description "Set a custom key to exit program (default is ESC)")
+     (return-type "void")
+     (params
+       ((type "int") (name "key"))))
+
+    ((name "SetScreenshotKey")
+     (description "Set a custom key for taking a screenshot (default is F12)")
      (return-type "void")
      (params
        ((type "int") (name "key"))))
@@ -4915,7 +4965,7 @@
      (description "Load texture from file into GPU memory (VRAM)")
      (return-type "Texture2D")
      (params
-       ((type "const char *") (name "fileName"))))
+       ((type "const char*") (name "fileName"))))
 
     ((name "LoadTextureFromImage")
      (description "Load texture from image data")
@@ -4943,7 +4993,8 @@
      (params
        ((type "int") (name "width"))
        ((type "int") (name "height"))
-       ((type "int") (name "format"))))
+       ((type "int") (name "format"))
+       ((type "int") (name "depthBits"))))
 
     ((name "IsTextureValid")
      (description "Check if texture is valid (loaded in GPU)")
@@ -4974,7 +5025,7 @@
      (return-type "void")
      (params
        ((type "Texture2D") (name "texture"))
-       ((type "const void *") (name "pixels"))))
+       ((type "const void*") (name "pixels"))))
 
     ((name "UpdateTextureRec")
      (description "Update GPU texture rectangle with new data (pixels and rec should fit in texture)")
@@ -4982,7 +5033,7 @@
      (params
        ((type "Texture2D") (name "texture"))
        ((type "Rectangle") (name "rec"))
-       ((type "const void *") (name "pixels"))))
+       ((type "const void*") (name "pixels"))))
 
     ((name "GenTextureMipmaps")
      (description "Generate GPU mipmaps for a texture")

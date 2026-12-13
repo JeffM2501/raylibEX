@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="Windows-1252" ?>
 <raylibAPI>
-    <Defines count="56">
+    <Defines count="58">
         <Define name="RAYLIB_H" type="GUARD" value="" desc="" />
         <Define name="RAYLIB_VERSION_MAJOR" type="INT" value="6" desc="" />
         <Define name="RAYLIB_VERSION_MINOR" type="INT" value="5" desc="" />
@@ -57,6 +57,8 @@
         <Define name="MATERIAL_MAP_SPECULAR" type="UNKNOWN" value="MATERIAL_MAP_METALNESS" desc="" />
         <Define name="SHADER_LOC_MAP_DIFFUSE" type="UNKNOWN" value="SHADER_LOC_MAP_ALBEDO" desc="" />
         <Define name="SHADER_LOC_MAP_SPECULAR" type="UNKNOWN" value="SHADER_LOC_MAP_METALNESS" desc="" />
+        <Define name="BeginDrawing" type="UNKNOWN" value="BeginFrame" desc="Begin canvas (framebuffer) drawing (legacy keyword)" />
+        <Define name="EndDrawing" type="UNKNOWN" value="EndFrame" desc="End canvas (framebuffer) drawing and swap buffers (double buffering) (legacy keyword)" />
     </Defines>
     <Structs count="35">
         <Struct name="Vector2" fieldCount="2" desc="Vector2 type">
@@ -509,7 +511,7 @@
             <Value name="MATERIAL_MAP_PREFILTER" integer="9" desc="Prefilter material (NOTE: Uses GL_TEXTURE_CUBE_MAP)" />
             <Value name="MATERIAL_MAP_BRDF" integer="10" desc="Brdf material" />
         </Enum>
-        <Enum name="ShaderLocationIndex" valueCount="30" desc="Shader location index">
+        <Enum name="ShaderLocationIndex" valueCount="34" desc="Shader location index">
             <Value name="SHADER_LOC_VERTEX_POSITION" integer="0" desc="Shader location: vertex attribute: position" />
             <Value name="SHADER_LOC_VERTEX_TEXCOORD01" integer="1" desc="Shader location: vertex attribute: texcoord01" />
             <Value name="SHADER_LOC_VERTEX_TEXCOORD02" integer="2" desc="Shader location: vertex attribute: texcoord02" />
@@ -540,6 +542,10 @@
             <Value name="SHADER_LOC_VERTEX_BONEWEIGHTS" integer="27" desc="Shader location: vertex attribute: bone weights" />
             <Value name="SHADER_LOC_MATRIX_BONETRANSFORMS" integer="28" desc="Shader location: matrix attribute: bone transforms (animation)" />
             <Value name="SHADER_LOC_VERTEX_INSTANCETRANSFORM" integer="29" desc="Shader location: vertex attribute: instance transforms" />
+            <Value name="SHADER_LOC_PARAM_0" integer="30" desc="Shader location: custom material parameter 0" />
+            <Value name="SHADER_LOC_PARAM_1" integer="31" desc="Shader location: custom material parameter 1" />
+            <Value name="SHADER_LOC_PARAM_2" integer="32" desc="Shader location: custom material parameter 2" />
+            <Value name="SHADER_LOC_PARAM_3" integer="33" desc="Shader location: custom material parameter 3" />
         </Enum>
         <Enum name="ShaderUniformDataType" valueCount="13" desc="Shader uniform data type">
             <Value name="SHADER_UNIFORM_FLOAT" integer="0" desc="Shader uniform type: float" />
@@ -562,7 +568,7 @@
             <Value name="SHADER_ATTRIB_VEC3" integer="2" desc="Shader attribute type: vec3 (3 float)" />
             <Value name="SHADER_ATTRIB_VEC4" integer="3" desc="Shader attribute type: vec4 (4 float)" />
         </Enum>
-        <Enum name="PixelFormat" valueCount="24" desc="Pixel formats">
+        <Enum name="PixelFormat" valueCount="25" desc="Pixel formats">
             <Value name="PIXELFORMAT_UNCOMPRESSED_GRAYSCALE" integer="1" desc="8 bit per pixel (no alpha)" />
             <Value name="PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA" integer="2" desc="8*2 bpp (2 channels)" />
             <Value name="PIXELFORMAT_UNCOMPRESSED_R5G6B5" integer="3" desc="16 bpp" />
@@ -571,22 +577,23 @@
             <Value name="PIXELFORMAT_UNCOMPRESSED_R4G4B4A4" integer="6" desc="16 bpp (4 bit alpha)" />
             <Value name="PIXELFORMAT_UNCOMPRESSED_R8G8B8A8" integer="7" desc="32 bpp" />
             <Value name="PIXELFORMAT_UNCOMPRESSED_R32" integer="8" desc="32 bpp (1 channel - float)" />
-            <Value name="PIXELFORMAT_UNCOMPRESSED_R32G32B32" integer="9" desc="32*3 bpp (3 channels - float)" />
-            <Value name="PIXELFORMAT_UNCOMPRESSED_R32G32B32A32" integer="10" desc="32*4 bpp (4 channels - float)" />
-            <Value name="PIXELFORMAT_UNCOMPRESSED_R16" integer="11" desc="16 bpp (1 channel - half float)" />
-            <Value name="PIXELFORMAT_UNCOMPRESSED_R16G16B16" integer="12" desc="16*3 bpp (3 channels - half float)" />
-            <Value name="PIXELFORMAT_UNCOMPRESSED_R16G16B16A16" integer="13" desc="16*4 bpp (4 channels - half float)" />
-            <Value name="PIXELFORMAT_COMPRESSED_DXT1_RGB" integer="14" desc="4 bpp (no alpha)" />
-            <Value name="PIXELFORMAT_COMPRESSED_DXT1_RGBA" integer="15" desc="4 bpp (1 bit alpha)" />
-            <Value name="PIXELFORMAT_COMPRESSED_DXT3_RGBA" integer="16" desc="8 bpp" />
-            <Value name="PIXELFORMAT_COMPRESSED_DXT5_RGBA" integer="17" desc="8 bpp" />
-            <Value name="PIXELFORMAT_COMPRESSED_ETC1_RGB" integer="18" desc="4 bpp" />
-            <Value name="PIXELFORMAT_COMPRESSED_ETC2_RGB" integer="19" desc="4 bpp" />
-            <Value name="PIXELFORMAT_COMPRESSED_ETC2_EAC_RGBA" integer="20" desc="8 bpp" />
-            <Value name="PIXELFORMAT_COMPRESSED_PVRT_RGB" integer="21" desc="4 bpp" />
-            <Value name="PIXELFORMAT_COMPRESSED_PVRT_RGBA" integer="22" desc="4 bpp" />
-            <Value name="PIXELFORMAT_COMPRESSED_ASTC_4x4_RGBA" integer="23" desc="8 bpp" />
-            <Value name="PIXELFORMAT_COMPRESSED_ASTC_8x8_RGBA" integer="24" desc="2 bpp" />
+            <Value name="PIXELFORMAT_UNCOMPRESSED_R32I" integer="9" desc="32 bpp (1 channel - int)" />
+            <Value name="PIXELFORMAT_UNCOMPRESSED_R32G32B32" integer="10" desc="32*3 bpp (3 channels - float)" />
+            <Value name="PIXELFORMAT_UNCOMPRESSED_R32G32B32A32" integer="11" desc="32*4 bpp (4 channels - float)" />
+            <Value name="PIXELFORMAT_UNCOMPRESSED_R16" integer="12" desc="16 bpp (1 channel - half float)" />
+            <Value name="PIXELFORMAT_UNCOMPRESSED_R16G16B16" integer="13" desc="16*3 bpp (3 channels - half float)" />
+            <Value name="PIXELFORMAT_UNCOMPRESSED_R16G16B16A16" integer="14" desc="16*4 bpp (4 channels - half float)" />
+            <Value name="PIXELFORMAT_COMPRESSED_DXT1_RGB" integer="15" desc="4 bpp (no alpha)" />
+            <Value name="PIXELFORMAT_COMPRESSED_DXT1_RGBA" integer="16" desc="4 bpp (1 bit alpha)" />
+            <Value name="PIXELFORMAT_COMPRESSED_DXT3_RGBA" integer="17" desc="8 bpp" />
+            <Value name="PIXELFORMAT_COMPRESSED_DXT5_RGBA" integer="18" desc="8 bpp" />
+            <Value name="PIXELFORMAT_COMPRESSED_ETC1_RGB" integer="19" desc="4 bpp" />
+            <Value name="PIXELFORMAT_COMPRESSED_ETC2_RGB" integer="20" desc="4 bpp" />
+            <Value name="PIXELFORMAT_COMPRESSED_ETC2_EAC_RGBA" integer="21" desc="8 bpp" />
+            <Value name="PIXELFORMAT_COMPRESSED_PVRT_RGB" integer="22" desc="4 bpp" />
+            <Value name="PIXELFORMAT_COMPRESSED_PVRT_RGBA" integer="23" desc="4 bpp" />
+            <Value name="PIXELFORMAT_COMPRESSED_ASTC_4x4_RGBA" integer="24" desc="8 bpp" />
+            <Value name="PIXELFORMAT_COMPRESSED_ASTC_8x8_RGBA" integer="25" desc="2 bpp" />
         </Enum>
         <Enum name="TextureFilter" valueCount="6" desc="Texture parameters: filter mode">
             <Value name="TEXTURE_FILTER_POINT" integer="0" desc="No filter, pixel approximation" />
@@ -602,12 +609,13 @@
             <Value name="TEXTURE_WRAP_MIRROR_REPEAT" integer="2" desc="Mirrors and repeats the texture in tiled mode" />
             <Value name="TEXTURE_WRAP_MIRROR_CLAMP" integer="3" desc="Mirrors and clamps to border the texture in tiled mode" />
         </Enum>
-        <Enum name="CubemapLayout" valueCount="5" desc="Cubemap layouts">
+        <Enum name="CubemapLayout" valueCount="6" desc="Cubemap layouts">
             <Value name="CUBEMAP_LAYOUT_AUTO_DETECT" integer="0" desc="Automatically detect layout type" />
             <Value name="CUBEMAP_LAYOUT_LINE_VERTICAL" integer="1" desc="Layout is defined by a vertical line with faces" />
             <Value name="CUBEMAP_LAYOUT_LINE_HORIZONTAL" integer="2" desc="Layout is defined by a horizontal line with faces" />
             <Value name="CUBEMAP_LAYOUT_CROSS_THREE_BY_FOUR" integer="3" desc="Layout is defined by a 3x4 cross with cubemap faces" />
             <Value name="CUBEMAP_LAYOUT_CROSS_FOUR_BY_THREE" integer="4" desc="Layout is defined by a 4x3 cross with cubemap faces" />
+            <Value name="CUBEMAP_LAYOUT_PANORAMA" integer="5" desc="Layout is defined by a 2:1 equirectangular panorama image" />
         </Enum>
         <Enum name="FontType" valueCount="3" desc="Font type, defines generation method">
             <Value name="FONT_DEFAULT" integer="0" desc="Default font generation, anti-aliased" />
@@ -682,13 +690,16 @@
             <Param type="void*" name="userData" desc="" />
         </Callback>
     </Callbacks>
-    <Functions count="619">
+    <Functions count="625">
         <Function name="InitWindow" retType="void" paramCount="3" desc="Initialize window and OpenGL context">
             <Param type="int" name="width" desc="" />
             <Param type="int" name="height" desc="" />
             <Param type="const char *" name="title" desc="" />
         </Function>
         <Function name="CloseWindow" retType="void" paramCount="0" desc="Close window and unload OpenGL context">
+        </Function>
+        <Function name="RunGameLoop" retType="void" paramCount="1" desc="(Optional), Run an automatic game loop using the defined callback, calls Begin/EndDrawing for you.">
+            <Param type="bool(*" name="processFrame" desc="" />
         </Function>
         <Function name="WindowShouldClose" retType="bool" paramCount="0" desc="Check if application should close (KEY_ESCAPE pressed or windows close icon clicked)">
         </Function>
@@ -803,6 +814,9 @@
         </Function>
         <Function name="GetClipboardText" retType="const char *" paramCount="0" desc="Get clipboard text content">
         </Function>
+        <Function name="SetClipboardImage" retType="bool" paramCount="1" desc="Set clipboard image content">
+            <Param type="Image" name="image" desc="" />
+        </Function>
         <Function name="GetClipboardImage" retType="Image" paramCount="0" desc="Get clipboard image content">
         </Function>
         <Function name="EnableEventWaiting" retType="void" paramCount="0" desc="Enable waiting for events on EndDrawing(), no automatic event polling">
@@ -821,12 +835,12 @@
         </Function>
         <Function name="IsCursorOnScreen" retType="bool" paramCount="0" desc="Check if cursor is on the screen">
         </Function>
+        <Function name="BeginFrame" retType="void" paramCount="0" desc="Begin a frame, sets default render mode (2d) and set frame time">
+        </Function>
+        <Function name="EndFrame" retType="void" paramCount="0" desc="End frame, swap buffers (double buffering), and poll for input events.">
+        </Function>
         <Function name="ClearBackground" retType="void" paramCount="1" desc="Clear background (framebuffer) to color">
             <Param type="Color" name="color" desc="" />
-        </Function>
-        <Function name="BeginDrawing" retType="void" paramCount="0" desc="Begin canvas (framebuffer) drawing">
-        </Function>
-        <Function name="EndDrawing" retType="void" paramCount="0" desc="End canvas (framebuffer) drawing and swap buffers (double buffering)">
         </Function>
         <Function name="BeginMode2D" retType="void" paramCount="1" desc="Begin 2D mode with custom camera (2D)">
             <Param type="Camera2D" name="camera" desc="" />
@@ -1238,6 +1252,9 @@
             <Param type="int" name="key" desc="" />
         </Function>
         <Function name="SetExitKey" retType="void" paramCount="1" desc="Set a custom key to exit program (default is ESC)">
+            <Param type="int" name="key" desc="" />
+        </Function>
+        <Function name="SetScreenshotKey" retType="void" paramCount="1" desc="Set a custom key for taking a screenshot (default is F12)">
             <Param type="int" name="key" desc="" />
         </Function>
         <Function name="IsGamepadAvailable" retType="bool" paramCount="1" desc="Check if gamepad is available">
@@ -2297,7 +2314,7 @@
             <Param type="Color" name="tint" desc="" />
         </Function>
         <Function name="LoadTexture" retType="Texture2D" paramCount="1" desc="Load texture from file into GPU memory (VRAM)">
-            <Param type="const char *" name="fileName" desc="" />
+            <Param type="const char*" name="fileName" desc="" />
         </Function>
         <Function name="LoadTextureFromImage" retType="Texture2D" paramCount="1" desc="Load texture from image data">
             <Param type="Image" name="image" desc="" />
@@ -2310,10 +2327,11 @@
             <Param type="int" name="width" desc="" />
             <Param type="int" name="height" desc="" />
         </Function>
-        <Function name="LoadRenderTextureEx" retType="RenderTexture2D" paramCount="3" desc="Load texture for rendering (framebuffer), with specific format">
+        <Function name="LoadRenderTextureEx" retType="RenderTexture2D" paramCount="4" desc="Load texture for rendering (framebuffer), with specific format">
             <Param type="int" name="width" desc="" />
             <Param type="int" name="height" desc="" />
             <Param type="int" name="format" desc="" />
+            <Param type="int" name="depthBits" desc="" />
         </Function>
         <Function name="IsTextureValid" retType="bool" paramCount="1" desc="Check if texture is valid (loaded in GPU)">
             <Param type="Texture2D" name="texture" desc="" />
@@ -2329,12 +2347,12 @@
         </Function>
         <Function name="UpdateTexture" retType="void" paramCount="2" desc="Update GPU texture with new data (pixels should be able to fill texture)">
             <Param type="Texture2D" name="texture" desc="" />
-            <Param type="const void *" name="pixels" desc="" />
+            <Param type="const void*" name="pixels" desc="" />
         </Function>
         <Function name="UpdateTextureRec" retType="void" paramCount="3" desc="Update GPU texture rectangle with new data (pixels and rec should fit in texture)">
             <Param type="Texture2D" name="texture" desc="" />
             <Param type="Rectangle" name="rec" desc="" />
-            <Param type="const void *" name="pixels" desc="" />
+            <Param type="const void*" name="pixels" desc="" />
         </Function>
         <Function name="GenTextureMipmaps" retType="void" paramCount="1" desc="Generate GPU mipmaps for a texture">
             <Param type="Texture2D *" name="texture" desc="" />
@@ -3058,6 +3076,19 @@
             <Param type="float" name="frame" desc="" />
         </Function>
         <Function name="UpdateModelAnimationEx" retType="void" paramCount="6" desc="Update model animation pose, blending two animations">
+            <Param type="Model" name="model" desc="" />
+            <Param type="ModelAnimation" name="animA" desc="" />
+            <Param type="float" name="frameA" desc="" />
+            <Param type="ModelAnimation" name="animB" desc="" />
+            <Param type="float" name="frameB" desc="" />
+            <Param type="float" name="blend" desc="" />
+        </Function>
+        <Function name="UpdateModelAnimationBones" retType="void" paramCount="3" desc="Update model animation pose (bones only)">
+            <Param type="Model" name="model" desc="" />
+            <Param type="ModelAnimation" name="anim" desc="" />
+            <Param type="float" name="frame" desc="" />
+        </Function>
+        <Function name="UpdateModelAnimationBonesEx" retType="void" paramCount="6" desc="Update model animation bones to pose, blending two animations">
             <Param type="Model" name="model" desc="" />
             <Param type="ModelAnimation" name="animA" desc="" />
             <Param type="float" name="frameA" desc="" />
